@@ -16,6 +16,13 @@ The student reads a subtraction problem and taps the flower that holds the right
 - **Keyboard shortcuts:** choose an answer with keys 1–4.
 - **Responsive:** works on classroom projectors, laptops and phones.
 
+## Screenshot 📲
+
+<img width="1792" height="999" alt="image" src="https://github.com/user-attachments/assets/3d0abceb-9869-40e0-b5d6-8d67b1ed6a50" />
+
+<img width="1538" height="996" alt="image" src="https://github.com/user-attachments/assets/0d9965f0-a49c-472e-8ebe-68bb4994afb8" />
+
+
 ## Project structure🛠️
 
 | File | Description |
@@ -25,10 +32,7 @@ The student reads a subtraction problem and taps the flower that holds the right
 | `questions.js` | Default questions, plus saving and link-sharing helpers |
 | `assets/` | School logo, favicon and sound effects |
 
-## Screenshot 📲
-
-<!-- Add screenshots by uploading them on GitHub -->
 
 ## Tech💻
 
-Plain HTML, CSS and JavaScript: no frameworks and no dependencies. Deployed on Vercel.
+Plain HTML, CSS and JavaScript.
