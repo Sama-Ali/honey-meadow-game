@@ -4,7 +4,7 @@
 
 The student reads a subtraction problem and taps the flower that holds the right answer: the bee flies to the flower, collects its nectar and pours a drop of honey into the jar. Each correct answer fills the jar a little more, and wrong flowers wilt.
 
-**▶ Play it:** (coming soon)
+**▶ Play it:** https://honey-meadow-game.vercel.app/
 
 ## Features💡
 
