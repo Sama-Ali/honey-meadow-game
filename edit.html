@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل الأسئلة — لعبة اجمعي العسل</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2a06;--brown:#7a4a12;--honey:#ffb81c;--honey2:#ff9500;--mint:#2fc98f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:120px;
+  background:linear-gradient(180deg,#d9f6ff,#fff6d8 40%,#eaffd0) fixed}
+button,input,textarea{font-family:inherit}
+header{position:sticky;top:0;z-index:5;padding:14px 4vw;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  background:rgba(255,250,235,.92);backdrop-filter:blur(12px);box-shadow:0 2px 0 rgba(122,74,18,.15)}
+.head{display:flex;align-items:center;gap:12px}
+.school{background:#fff;border-radius:99px;padding:5px 14px;box-shadow:0 3px 10px rgba(90,60,10,.18)}
+.school img{height:44px;display:block}
+h1{font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(20px,2.8vw,32px);color:var(--brown)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;
+  background:#fff;box-shadow:0 3px 0 rgba(122,74,18,.2);display:inline-flex;align-items:center;gap:6px;transition:transform .1s}
+.btn:hover{background:#fff7e0}
+.btn:active{transform:translateY(2px)}
+.btn.primary{background:linear-gradient(180deg,#fff3b0,#ffcd3c 50%,var(--honey2));box-shadow:0 4px 0 #b35a00}
+.btn.danger:hover{background:#ffe1e4}
+main{width:min(900px,92vw);margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
+.intro{background:#fff;border-radius:18px;padding:16px 20px;line-height:1.8;font-weight:500;box-shadow:0 3px 0 rgba(122,74,18,.12)}
+.intro b{color:#c25e00}
+.q{background:#fffdf6;border-radius:22px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;
+  box-shadow:0 0 0 2px #ffd36b,0 10px 24px rgba(120,70,0,.12)}
+.q.bad{box-shadow:0 0 0 2.5px #ff7d8c,0 10px 24px rgba(120,70,0,.12)}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
+.num .hx{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:#ffe266;box-shadow:0 0 0 5px #ff4f9a}
+.warn{color:#d22a3c;font-weight:800;font-size:14px}
+.qhead .sp{flex:1}
+.icon{width:38px;height:38px;border-radius:10px;border:0;cursor:pointer;font-size:17px;background:#fff1cf;color:var(--ink)}
+.icon:hover{background:#ffe2a0}
+.icon:disabled{opacity:.3;cursor:default}
+.icon.del:hover{background:#ffc9cf}
+label.lbl{font-weight:800;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],textarea{width:100%;border:0;border-radius:12px;padding:12px 14px;font-size:18px;font-weight:700;color:var(--ink);background:#fff;outline:none;
+  box-shadow:inset 0 0 0 2px #f3dfae}
+input[type=text]:focus,textarea:focus{box-shadow:inset 0 0 0 2px var(--honey2),0 0 0 3px rgba(255,184,28,.3)}
+textarea{resize:vertical;min-height:54px;line-height:1.6}
+textarea.exprIn{font-family:'Lalezar',cursive;font-weight:400;font-size:26px;text-align:center;min-height:0;line-height:1.5}
+.hint{font-size:13px;opacity:.7;font-weight:500;margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.opt{border-radius:16px;padding:10px;background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;gap:8px;position:relative}
+.opt input{text-align:center;font-size:22px;font-weight:900}
+.opt .pick{border:0;cursor:pointer;border-radius:10px;padding:7px;font-weight:800;font-size:14px;color:#fff;background:rgba(0,0,0,.22)}
+.opt.right{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--mint)}
+.opt.right .pick{background:#fff;color:#0f7a4f}
+.opt .x{position:absolute;top:-10px;left:-10px;width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;background:#fff;color:#d22a3c;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.addopt{border:2px dashed #e0b45a;background:transparent;border-radius:16px;cursor:pointer;font-weight:800;font-size:15px;color:var(--brown);min-height:96px}
+.add{align-self:center;font-size:18px;padding:14px 26px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .3s;z-index:20;
+  background:var(--brown);color:#fff;font-weight:900;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.saved{font-size:14px;font-weight:700;opacity:.75}
+.teacher{text-align:center;margin-top:30px;font-weight:800;opacity:.7}
+@media (max-width:640px){.opts{grid-template-columns:1fr 1fr}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="school"><img src="assets/school-logo.png" alt="مدارس التربية النموذجية"></div>
+    <h1>تعديل أسئلة لعبة اجمعي العسل</h1>
+  </div>
+  <div class="tools">
+    <span class="saved" id="saved">✓ يُحفظ تلقائيًا</span>
+    <a class="btn primary" href="index.html">▶ جرّبي اللعبة</a>
+    <button class="btn" id="linkBtn">🔗 نسخ رابط اللعبة</button>
+    <button class="btn" id="dlBtn">⬇ تنزيل ملف الأسئلة</button>
+    <label class="btn" style="cursor:pointer">⬆ فتح ملف أسئلة<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
+    <button class="btn danger" id="resetBtn">↺ الأسئلة الأصلية</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    كل سؤال = <b>قطرة عسل</b> في الجرّة، وكل خيار = <b>زهرة</b> في الحديقة. اكتبي نص السؤال والمسألة، ثم الخيارات (من خيارين إلى أربعة)، واضغطي <b>«هذه الإجابة الصحيحة»</b> تحت الخيار الصحيح.
+    الخيار الأول يظهر في اليمين. لمسألتين في سؤال واحد (مثل الحقائق المترابطة) اكتبي كل مسألة في سطر. الأرقام تتحول تلقائيًا إلى أرقام عربية، والتعديلات تُحفظ على هذا الجهاز مباشرة.
+    لمشاركة أسئلتكِ مع الطالبات استخدمي <b>«نسخ رابط اللعبة»</b>، أو احفظيها ملفًّا لدرس آخر بزر <b>«تنزيل ملف الأسئلة»</b>.
+  </div>
+  <div id="list" style="display:contents"></div>
+  <button class="btn primary add" id="addBtn">＋ إضافة سؤال جديد</button>
+  <div class="teacher">الأستاذة: نشوى هبرة</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="questions.js"></script>
+<script>
+const HQ = window.HoneyQuestions;
+const OPT_COLORS = ['#ff4f9a', '#9b5cff', '#ff8a1f', '#18b3e6'];
+const ar = HQ.toArabic;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const $ = id => document.getElementById(id);
+
+let Q = HQ.loadSaved() || HQ.defaults();
+
+const blank = () => ({ text: '', expr: '', options: ['', '', ''], answer: 0 });
+function problems(q) {
+  const out = [];
+  if (!q.text.trim() && !q.expr.trim()) out.push('اكتبي نص السؤال أو المسألة');
+  if (q.options.filter(o => o.trim()).length < 2) out.push('اكتبي خيارين على الأقل');
+  if (!q.options[q.answer]?.trim()) out.push('الإجابة الصحيحة فارغة');
+  return out;
+}
+
+let saveT;
+function save() {
+  HQ.save(Q);
+  $('saved').textContent = '… جارٍ الحفظ';
+  clearTimeout(saveT);
+  saveT = setTimeout(() => ($('saved').textContent = '✓ تم الحفظ'), 350);
+}
+
+function render() {
+  $('list').innerHTML = Q.map((q, i) => {
+    const issues = problems(q);
+    return `<section class="q ${issues.length ? 'bad' : ''}" data-i="${i}">
+      <div class="qhead">
+        <div class="num"><span class="hx">${ar(i + 1)}</span> السؤال ${ar(i + 1)}</div>
+        ${issues.length ? `<span class="warn">⚠ ${issues.join(' · ')}</span>` : ''}
+        <span class="sp"></span>
+        <button class="icon" data-act="up" title="نقل للأعلى" ${i === 0 ? 'disabled' : ''}>▲</button>
+        <button class="icon" data-act="down" title="نقل للأسفل" ${i === Q.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="icon" data-act="dup" title="نسخ السؤال">⧉</button>
+        <button class="icon del" data-act="del" title="حذف السؤال" ${Q.length === 1 ? 'disabled' : ''}>🗑</button>
+      </div>
+      <div><label class="lbl">نص السؤال</label><textarea data-f="text" rows="2" placeholder="مثال: أوجدي ناتج الطرح:">${esc(q.text)}</textarea></div>
+      <div><label class="lbl">المسألة (اختياري)</label>
+        <textarea data-f="expr" rows="${Math.max(1, q.expr.split('\n').length)}" class="exprIn" placeholder="مثال: ٩ − ٦ = ؟">${esc(q.expr)}</textarea>
+        <div class="hint">تُقرأ من اليمين لليسار. اكتبي ؟ مكان العدد المطلوب. يمكنكِ كتابة 9 - 6 = ? وتتحول تلقائيًا. للسطر الثاني اضغطي Enter.</div></div>
+      <div><label class="lbl">الخيارات</label>
+        <div class="opts">${q.options.map((o, k) => `
+          <div class="opt ${q.answer === k ? 'right' : ''}" style="--c:${OPT_COLORS[k]}">
+            ${q.options.length > 2 ? `<button class="x" data-rm="${k}" title="حذف الخيار">✕</button>` : ''}
+            <input type="text" data-f="o${k}" value="${esc(o)}" placeholder="الخيار ${ar(k + 1)}">
+            <button class="pick" data-pick="${k}">${q.answer === k ? '✓ الإجابة الصحيحة' : 'هذه الإجابة الصحيحة'}</button>
+          </div>`).join('')}
+          ${q.options.length < 4 ? '<button class="addopt" data-act="addopt">＋ خيار آخر</button>' : ''}
+        </div></div>
+    </section>`;
+  }).join('');
+}
+
+function setField(q, f, v) {
+  if (f === 'text' || f === 'expr') q[f] = v;
+  else if (f[0] === 'o') q.options[+f.slice(1)] = v;
+}
+
+const list = $('list');
+list.addEventListener('input', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  setField(Q[+e.target.closest('.q').dataset.i], f, e.target.value);
+  save();
+});
+list.addEventListener('change', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  setField(Q[+e.target.closest('.q').dataset.i], f, ar(e.target.value));
+  save(); render();
+});
+list.addEventListener('click', e => {
+  const sec = e.target.closest('.q'); if (!sec) return;
+  const i = +sec.dataset.i, q = Q[i];
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pick) q.answer = +b.dataset.pick;
+  else if (b.dataset.rm) {
+    const k = +b.dataset.rm; q.options.splice(k, 1);
+    if (q.answer === k) q.answer = 0; else if (q.answer > k) q.answer--;
+  }
+  else if (b.dataset.act === 'addopt') q.options.push('');
+  else if (b.dataset.act === 'up' && i > 0) [Q[i - 1], Q[i]] = [Q[i], Q[i - 1]];
+  else if (b.dataset.act === 'down' && i < Q.length - 1) [Q[i + 1], Q[i]] = [Q[i], Q[i + 1]];
+  else if (b.dataset.act === 'dup') { Q.splice(i + 1, 0, JSON.parse(JSON.stringify(q))); toast('تم نسخ السؤال'); }
+  else if (b.dataset.act === 'del') {
+    if (!confirm(`حذف السؤال ${ar(i + 1)}؟`)) return;
+    Q.splice(i, 1); toast('تم حذف السؤال');
+  } else return;
+  save(); render();
+});
+
+$('addBtn').onclick = () => {
+  Q.push(blank()); save(); render();
+  const all = document.querySelectorAll('.q'), last = all[all.length - 1];
+  last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => last.querySelector('textarea').focus(), 400);
+};
+$('resetBtn').onclick = () => {
+  if (!confirm('استرجاع الأسئلة الأصلية؟ ستُحذف تعديلاتكِ الحالية.')) return;
+  HQ.reset(); Q = HQ.defaults(); render(); toast('تم استرجاع الأسئلة الأصلية');
+};
+$('linkBtn').onclick = async () => {
+  const url = new URL('index.html', location.href).href + '#q=' + HQ.encode(Q);
+  try { await navigator.clipboard.writeText(url); toast('تم نسخ رابط اللعبة بأسئلتكِ ✓'); }
+  catch (e) { prompt('انسخي الرابط:', url); }
+};
+$('dlBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(Q, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'أسئلة-اجمعي-العسل.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('fileIn').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const l = HQ.normalize(JSON.parse(await file.text()));
+    if (!l) throw 0;
+    Q = l; save(); render(); toast(`تم فتح ${HQ.countWord(Q.length)}`);
+  } catch (err) { toast('الملف غير صالح'); }
+  e.target.value = '';
+};
+
+let toastT;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
+
+render();
+</script>
+</body>
+</html>
